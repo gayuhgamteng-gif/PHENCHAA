@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎮 GAME PHENCHA - Toko Game & Top‑Up Indonesia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --bg-card-hover: #1f1f2e;
+            --text: #e0e0e0;
+            --text-secondary: #a0a0b0;
+            --accent: #8b5cf6;
+            --accent-glow: #a78bfa;
+            --accent2: #06b6d4;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --border: #2a2a3a;
+            --header-bg: rgba(10, 10, 15, 0.92);
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse at 20% 20%, rgba(139, 92, 246, 0.04) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 70%, rgba(6, 182, 212, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .navbar {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+            letter-spacing: -0.5px;
+        }
+
+        .logo .icon {
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .nav-links a,
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            white-space: nowrap;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active,
+        .nav-links button:hover {
+            color: #fff;
+            background: rgba(139, 92, 246, 0.15);
+        }
+
+        .topup-nav-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+            color: #000 !important;
+            font-weight: 700;
+        }
+
+        .topup-nav-btn:hover {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 10px 16px 10px 40px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            width: 200px;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+            width: 260px;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .search-box input:focus+i {
+            color: var(--accent-glow);
+        }
+
+        .cart-btn {
+            position: relative;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-btn:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+            transform: scale(1.05);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--danger);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+            border: 2px solid var(--bg);
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+            }
+
+            60% {
+                transform: scale(1.3);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .hero {
+            position: relative;
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 0 24px;
+            z-index: 1;
+        }
+
+        .hero-inner {
+            background: linear-gradient(135deg, #1a1040 0%, #0d1b30 40%, #1a1040 100%);
+            border-radius: var(--radius);
+            padding: 50px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .hero-inner::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-text h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 .highlight {
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            max-width: 450px;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+            margin-right: 12px;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-topup-hero {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .btn-topup-hero:hover {
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            font-size: 8rem;
+            position: relative;
+            z-index: 1;
+            animation: float 4s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        .filter-section {
+            max-width: 1300px;
+            margin: 30px auto 10px;
+            padding: 0 24px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .filter-tab:hover {
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .filter-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .filter-tab.topup-tab {
+            border-color: #f59e0b;
+        }
+
+        .filter-tab.topup-tab.active {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-color: #f59e0b;
+            color: #000;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .sort-select {
+            margin-left: auto;
+            padding: 10px 16px;
+            border-radius: 25px;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .sort-select:focus {
+            border-color: var(--accent);
+        }
+
+        .games-section {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 24px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .no-results {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .game-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow), 0 0 30px rgba(139, 92, 246, 0.15);
+            border-color: #3a3a55;
+            background: var(--bg-card-hover);
+        }
+
+        .game-cover {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #0a0a14;
+        }
+
+        .game-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .game-card:hover .game-cover img {
+            transform: scale(1.03);
+        }
+
+        .game-badges {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            gap: 6px;
+            z-index: 2;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-new {
+            background: var(--accent2);
+            color: #000;
+        }
+
+        .badge-discount {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .badge-bestseller {
+            background: var(--warning);
+            color: #000;
+        }
+
+        .badge-topup {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #000;
+        }
+
+        .game-info {
+            padding: 16px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .game-platform {
+            font-size: 0.75rem;
+            color: var(--accent2);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .game-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .game-genre {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .game-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: var(--warning);
+        }
+
+        .game-rating span {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            margin-left: 4px;
+        }
+
+        .game-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            gap: 10px;
+        }
+
+        .game-price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-original {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .price-final {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .btn-add-cart {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-add-cart:hover {
+            background: #7c3aed;
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.5);
+            transform: scale(1.03);
+        }
+
+        .btn-add-cart.in-cart {
+            background: var(--success);
+            pointer-events: none;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 420px;
+            max-width: 90vw;
+            height: 100vh;
+            background: var(--bg-secondary);
+            z-index: 2001;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.7);
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border);
+        }
+
+        .cart-panel.open {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-header h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .btn-close-cart {
+            background: var(--bg-card);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-close-cart:hover {
+            background: var(--danger);
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 16px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+        }
+
+        .cart-empty i {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--bg-card);
+            padding: 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cart-item-cover {
+            width: 55px;
+            height: 55px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: #0a0a14;
+        }
+
+        .cart-item-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .cart-item-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-item-price {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            background: var(--border);
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .qty-btn:hover {
+            background: var(--accent);
+        }
+
+        .qty-value {
+            font-weight: 700;
+            min-width: 24px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-remove {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 6px;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        .btn-remove:hover {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .cart-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .cart-total .total-price {
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 14px;
+            border-radius: 30px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-checkout:hover {
+            box-shadow: 0 6px 24px rgba(139, 92, 246, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-checkout:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+            animation: toastIn 0.4s ease, toastOut 0.3s ease 2.2s forwards;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            pointer-events: auto;
+        }
+
+        .toast.success i {
+            color: var(--success);
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 24px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer a {
+            color: var(--accent-glow);
+            text-decoration: none;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-inner {
+                flex-direction: column;
+                text-align: center;
+                padding: 36px 24px;
+            }
+
+            .hero-text p {
+                max-width: 100%;
+            }
+
+            .hero-visual {
+                font-size: 5rem;
+            }
+
+            .search-box input {
+                width: 150px;
+            }
+
+            .search-box input:focus {
+                width: 190px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: var(--header-bg);
+                backdrop-filter: blur(20px);
+                padding: 16px;
+                gap: 6px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow);
+            }
+
+            .search-box input {
+                width: 120px;
+            }
+
+            .search-box input:focus {
+                width: 160px;
+            }
+
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-visual {
+                font-size: 4rem;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 14px;
+            }
+
+            .game-cover {
+                height: 130px;
+            }
+
+            .game-title {
+                font-size: 0.95rem;
+            }
+
+            .btn-add-cart {
+                padding: 8px 12px;
+                font-size: 0.75rem;
+            }
+
+            .price-final {
+                font-size: 1rem;
+            }
+
+            .cart-panel {
+                width: 100%;
+                max-width: 100vw;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 0 12px;
+                height: 60px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo .icon {
+                font-size: 1.5rem;
+            }
+
+            .search-box input {
+                width: 90px;
+                padding: 8px 12px 8px 32px;
+                font-size: 0.8rem;
+            }
+
+            .hero-text h1 {
+                font-size: 1.4rem;
+            }
+
+            .hero-visual {
+                font-size: 3rem;
+            }
+
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .game-cover {
+                height: 110px;
+            }
+
+            .game-title {
+                font-size: 0.85rem;
+            }
+
+            .btn-add-cart {
+                padding: 7px 10px;
+                font-size: 0.7rem;
+                gap: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="#" class="logo"><span class="icon">🎮</span> GAME <span>PHENCHA</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active">Beranda</a></li>
+                <li><a href="#games">Semua Game</a></li>
+                <li><a href="#games">PC</a></li>
+                <li><a href="#games">PlayStation</a></li>
+                <li><a href="#games">Xbox</a></li>
+                <li><a href="#games">Nintendo</a></li>
+                <li><button class="topup-nav-btn" id="topupNavBtn">💰 Top Up</button></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cari game atau top up...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="cart-btn" id="cartBtn" aria-label="Keranjang">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1>Selamat Datang di <span class="highlight">GAME PHENCHA</span></h1>
+                <p>Toko game digital & top‑up voucher game favoritmu. Mobile Legends, Free Fire, PUBG, Valorant, dan banyak lagi!</p>
+                <a href="#games" class="btn-cta">🛒 Jelajahi Game</a>
+                <button class="btn-cta btn-topup-hero" id="heroTopupBtn">💎 Top Up Sekarang</button>
+            </div>
+            <div class="hero-visual">🕹️</div>
+        </div>
+    </section>
+
+    <section class="filter-section" id="games">
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-platform="all">🎯 Semua</button>
+            <button class="filter-tab" data-platform="PC">💻 PC</button>
+            <button class="filter-tab" data-platform="PS5">🎮 PlayStation</button>
+            <button class="filter-tab" data-platform="Xbox">🟢 Xbox</button>
+            <button class="filter-tab" data-platform="Nintendo">🔴 Nintendo</button>
+            <button class="filter-tab topup-tab" data-platform="TopUp">💰 Top Up</button>
+            <select class="sort-select" id="sortSelect">
+                <option value="default">Urutkan: Default</option>
+                <option value="price-asc">Harga: Rendah → Tinggi</option>
+                <option value="price-desc">Harga: Tinggi → Rendah</option>
+                <option value="rating">Rating Tertinggi</option>
+                <option value="name">Nama (A-Z)</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="games-section">
+        <div class="games-grid" id="gamesGrid"></div>
+    </section>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h2>🛒 Keranjang</h2>
+            <button class="btn-close-cart" id="btnCloseCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty"><i class="fas fa-shopping-basket"></i><p>Keranjang Anda kosong</p></div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total:</span><span class="total-price" id="cartTotal">Rp 0</span></div>
+            <button class="btn-checkout" id="btnCheckout" disabled>💳 Bayar Sekarang</button>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <footer class="footer">
+        <p>&copy; 2026 <a href="#">GAME PHENCHA</a>. Semua hak dilindungi. | Top‑up & game digital terpercaya di Indonesia.</p>
+    </footer>
+
+    <script>
+        (function() {
+            // Data produk (game & topup)
+            const games = [
+                { id: 1, title: 'Cyber Legends 2077', platform: 'PC', genre: 'Action RPG', price: 699000, originalPrice: 899000, rating: 4.8, reviews: 12450, coverText: 'CYBER LEGENDS', badges: ['new','discount'], color: '2d0050' },
+                { id: 2, title: 'Shadow Warrior X', platform: 'PS5', genre: 'Action Adventure', price: 849000, rating: 4.9, reviews: 8920, coverText: 'SHADOW WARRIOR', badges: ['bestseller'], color: '1a0000' },
+                { id: 3, title: 'Speed Racing Ultimate', platform: 'Xbox', genre: 'Racing', price: 549000, originalPrice: 649000, rating: 4.6, reviews: 5670, coverText: 'SPEED RACING', badges: ['discount'], color: '2d1a00' },
+                { id: 4, title: 'Mystic Realms Online', platform: 'PC', genre: 'MMORPG', price: 249000, rating: 4.5, reviews: 23400, coverText: 'MYSTIC REALMS', badges: [], color: '002d1a' },
+                { id: 5, title: 'Dark Souls Remastered', platform: 'PS5', genre: 'Action RPG', price: 599000, originalPrice: 749000, rating: 4.7, reviews: 18900, coverText: 'DARK SOULS', badges: ['discount','bestseller'], color: '1a1a10' },
+                { id: 6, title: 'Ocean Explorer', platform: 'Nintendo', genre: 'Adventure', price: 449000, rating: 4.4, reviews: 3450, coverText: 'OCEAN EXPLORER', badges: ['new'], color: '001a2d' },
+                { id: 7, title: 'Street Fighter VI', platform: 'Xbox', genre: 'Fighting', price: 799000, originalPrice: 999000, rating: 4.9, reviews: 15600, coverText: 'STREET FIGHTER', badges: ['discount'], color: '2d0010' },
+                { id: 8, title: 'Farm Life Simulator', platform: 'Nintendo', genre: 'Simulation', price: 349000, rating: 4.3, reviews: 8900, coverText: 'FARM LIFE', badges: [], color: '1a2d00' },
+                { id: 9, title: 'Space Odyssey 4', platform: 'PC', genre: 'Sci-Fi FPS', price: 649000, originalPrice: 799000, rating: 4.7, reviews: 11200, coverText: 'SPACE ODYSSEY', badges: ['new','discount'], color: '000020' },
+                { id: 10, title: 'Zombie Survival X', platform: 'PS5', genre: 'Horror Survival', price: 499000, rating: 4.5, reviews: 6700, coverText: 'ZOMBIE SURVIVAL', badges: ['new'], color: '1a0d00' },
+                { id: 11, title: 'Pixel Craft Legends', platform: 'Nintendo', genre: 'Sandbox', price: 199000, originalPrice: 299000, rating: 4.6, reviews: 28900, coverText: 'PIXEL CRAFT', badges: ['discount','bestseller'], color: '1a0020' },
+                { id: 12, title: 'Ultimate Soccer 2026', platform: 'Xbox', genre: 'Sports', price: 899000, rating: 4.8, reviews: 20100, coverText: 'ULTIMATE SOCCER', badges: ['new','bestseller'], color: '002010' },
+                // Top-Up (cover menggunakan mapping genre)
+                { id: 101, title: 'Mobile Legends: 86 Diamonds', platform: 'TopUp', genre: 'Mobile Legends', price: 20000, isTopUp: true },
+                { id: 102, title: 'Mobile Legends: 172 Diamonds', platform: 'TopUp', genre: 'Mobile Legends', price: 40000, isTopUp: true },
+                { id: 103, title: 'Mobile Legends: 344 Diamonds', platform: 'TopUp', genre: 'Mobile Legends', price: 80000, isTopUp: true },
+                { id: 104, title: 'Mobile Legends: 706 Diamonds', platform: 'TopUp', genre: 'Mobile Legends', price: 160000, isTopUp: true },
+                { id: 105, title: 'Free Fire: 70 Diamonds', platform: 'TopUp', genre: 'Free Fire', price: 15000, isTopUp: true },
+                { id: 106, title: 'Free Fire: 140 Diamonds', platform: 'TopUp', genre: 'Free Fire', price: 30000, isTopUp: true },
+                { id: 107, title: 'Free Fire: 355 Diamonds', platform: 'TopUp', genre: 'Free Fire', price: 75000, isTopUp: true },
+                { id: 108, title: 'PUBG Mobile: 60 UC', platform: 'TopUp', genre: 'PUBG Mobile', price: 15000, isTopUp: true },
+                { id: 109, title: 'PUBG Mobile: 120 UC', platform: 'TopUp', genre: 'PUBG Mobile', price: 30000, isTopUp: true },
+                { id: 110, title: 'PUBG Mobile: 300 UC', platform: 'TopUp', genre: 'PUBG Mobile', price: 75000, isTopUp: true },
+                { id: 111, title: 'Valorant: 300 Points', platform: 'TopUp', genre: 'Valorant', price: 30000, isTopUp: true },
+                { id: 112, title: 'Valorant: 600 Points', platform: 'TopUp', genre: 'Valorant', price: 60000, isTopUp: true },
+                { id: 113, title: 'Genshin Impact: 60 Genesis Crystals', platform: 'TopUp', genre: 'Genshin Impact', price: 15000, isTopUp: true },
+                { id: 114, title: 'Genshin Impact: 300 Genesis Crystals', platform: 'TopUp', genre: 'Genshin Impact', price: 75000, isTopUp: true },
+                { id: 115, title: 'Call of Duty Mobile: 80 CP', platform: 'TopUp', genre: 'Call of Duty Mobile', price: 15000, isTopUp: true },
+                { id: 116, title: 'Steam Wallet IDR 50.000', platform: 'TopUp', genre: 'Steam', price: 50000, isTopUp: true },
+                { id: 117, title: 'Steam Wallet IDR 100.000', platform: 'TopUp', genre: 'Steam', price: 100000, isTopUp: true },
+                { id: 118, title: 'Google Play IDR 20.000', platform: 'TopUp', genre: 'Google Play', price: 20000, isTopUp: true },
+                { id: 119, title: 'PlayStation Store IDR 100.000', platform: 'TopUp', genre: 'PlayStation', price: 100000, isTopUp: true },
+                { id: 120, title: 'Nintendo eShop IDR 50.000', platform: 'TopUp', genre: 'Nintendo', price: 50000, isTopUp: true },
+            ];
+
+            // Mapping cover untuk top-up berdasarkan genre
+            const topUpCoverMapping = {
+                'Mobile Legends': 'https://cdn-www.bluestacks.com/bs-images/MLBB-beginners-guide-id.png',
+                'Free Fire': 'https://awsimages.detik.net.id/community/media/visual/2022/06/21/garena-umumkan-logo-baru-free-fire-makin-keren_169.jpeg?w=1200',
+                'PUBG Mobile': 'https://www.acerid.com/wp-content/uploads/2019/07/Game-Online-PUBG-thumbnail.jpg',
+                'Valorant': 'https://www.ligagame.tv/templates/yootheme/cache/valorant-8e1b51e9.jpeg',
+                'Genshin Impact': 'https://image.api.playstation.com/vulcan/ap/rnd/202508/2602/30935168a0f21b6710dc2bd7bb37c23ed937fb9fa747d84c.png',
+                'Call of Duty Mobile': 'https://www.shutterstock.com/image-photo/man-headphones-playing-call-duty-600nw-2499645423.jpg',
+                'Steam': 'https://seagm-media.seagmcdn.com/item_480/288.png',
+                'PlayStation': 'https://jagatplay.com/wp-content/uploads/2019/04/playstation-logo-600x343.jpg',
+                'Nintendo': 'https://png.pngtree.com/png-vector/20221004/ourmid/pngtree-nintendo-switch-mode-off-png-image_6271399.png',
+                'Google Play': 'https://course-net.com/wp-content/uploads/2023/03/Cara_Permudah_Pencarian_di_Google_Playstore.jpeg'
+            };
+
+            // Mapping cover khusus untuk game non-topup (berdasarkan judul)
+            const gameCoverMapping = {
+                'Ultimate Soccer 2026': 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3413330/header.jpg?t=1741597953',
+                'Pixel Craft Legends': 'https://img.fontspace.co/gallery/750x500/5/03b988483a584547975baa9316b47e3b.jpg',
+                'Zombie Survival X': 'https://i.ytimg.com/vi/uYy6teFied0/maxresdefault.jpg',
+                'Cyber Legends 2077': 'https://cdn.prod.website-files.com/616095efa1539da414f6e3cd/61723126b3856781a4cd2ec2_cyber-meta.png',
+                'Shadow Warrior X': 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233130/header.jpg?t=1710246206',
+                'Speed Racing Ultimate': 'https://www.shutterstock.com/image-vector/speed-racing-team-logo-on-260nw-2348258927.jpg',
+                'Mystic Realms Online': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdr7LQNuDFMGGrgHOrUT2_0s0vSBXkHwHgqw&s',
+                'Dark Souls Remastered': 'https://gaming-cdn.com/images/products/2364/616x353/dark-souls-remastered-pc-game-steam-cover.jpg?v=1704206354',
+                'Ocean Explorer': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2371450/ss_cf984fe8a601c62ede89a9a462c32cf1ab6cb5a7.1920x1080.jpg?t=1767727841',
+                'Street Fighter VI': 'https://www.shutterstock.com/image-vector/street-fighter-game-logo-illustration-600w-2695378703.jpg',
+                'Farm Life Simulator': 'https://www.shutterstock.com/image-vector/farm-life-hand-drawn-farmer-260nw-2247724835.jpg',
+                'Space Odyssey 4': 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2435980/header.jpg?t=1721478427'
+            };
+
+            function getCoverUrl(game) {
+                // Prioritas untuk game non-topup berdasarkan judul eksak
+                if (!game.isTopUp && gameCoverMapping[game.title]) {
+                    return gameCoverMapping[game.title];
+                }
+                // Untuk top-up berdasarkan genre
+                if (game.isTopUp && game.genre) {
+                    if (topUpCoverMapping[game.genre]) {
+                        return topUpCoverMapping[game.genre];
+                    }
+                }
+                // Fallback: placeholder dinamis
+                const text = encodeURIComponent(game.coverText || (game.title?.slice(0,12) || 'GAME'));
+                const bg = game.color || '1a1a25';
+                return `https://placehold.co/400x200/${bg}/ffffff?text=${text}&font=raleway`;
+            }
+
+            let cart = [];
+            let currentFilter = 'all';
+            let currentSort = 'default';
+            let searchQuery = '';
+
+            const gamesGrid = document.getElementById('gamesGrid');
+            const cartBtn = document.getElementById('cartBtn');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const cartPanel = document.getElementById('cartPanel');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartBadge = document.getElementById('cartBadge');
+            const btnCloseCart = document.getElementById('btnCloseCart');
+            const btnCheckout = document.getElementById('btnCheckout');
+            const searchInput = document.getElementById('searchInput');
+            const sortSelect = document.getElementById('sortSelect');
+            const toastContainer = document.getElementById('toastContainer');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            const header = document.getElementById('header');
+            const topupNavBtn = document.getElementById('topupNavBtn');
+            const heroTopupBtn = document.getElementById('heroTopupBtn');
+
+            function formatPrice(price) { return 'Rp ' + price.toLocaleString('id-ID'); }
+            function getStars(rating) {
+                if (!rating) return '';
+                const full = Math.floor(rating);
+                const half = rating - full >= 0.5;
+                let stars = '';
+                for (let i=0; i<full; i++) stars += '<i class="fas fa-star"></i>';
+                if (half) stars += '<i class="fas fa-star-half-alt"></i>';
+                const empty = 5 - full - (half ? 1 : 0);
+                for (let i=0; i<empty; i++) stars += '<i class="far fa-star"></i>';
+                return stars;
+            }
+
+            function getFilteredGames() {
+                let filtered = [...games];
+                if (currentFilter !== 'all') filtered = filtered.filter(g => g.platform === currentFilter);
+                if (searchQuery.trim()) {
+                    const q = searchQuery.toLowerCase().trim();
+                    filtered = filtered.filter(g => g.title.toLowerCase().includes(q) || g.genre.toLowerCase().includes(q) || g.platform.toLowerCase().includes(q));
+                }
+                switch (currentSort) {
+                    case 'price-asc': filtered.sort((a,b) => a.price - b.price); break;
+                    case 'price-desc': filtered.sort((a,b) => b.price - a.price); break;
+                    case 'rating': filtered.sort((a,b) => (b.rating||0) - (a.rating||0)); break;
+                    case 'name': filtered.sort((a,b) => a.title.localeCompare(b.title)); break;
+                    default: filtered.sort((a,b) => a.id - b.id);
+                }
+                return filtered;
+            }
+
+            function isInCart(id) { return cart.some(i => i.id === id); }
+
+            function renderGames() {
+                const filtered = getFilteredGames();
+                if (filtered.length === 0) {
+                    gamesGrid.innerHTML = `<div class="no-results"><i class="fas fa-gamepad"></i><p>Tidak ada game atau top‑up ditemukan.</p></div>`;
+                    return;
+                }
+                gamesGrid.innerHTML = filtered.map(game => {
+                    const inCart = isInCart(game.id);
+                    let badgesHTML = '';
+                    if (game.badges?.includes('new')) badgesHTML += '<span class="badge badge-new">Baru</span>';
+                    if (game.badges?.includes('discount')) badgesHTML += '<span class="badge badge-discount">Diskon</span>';
+                    if (game.badges?.includes('bestseller')) badgesHTML += '<span class="badge badge-bestseller">Best Seller</span>';
+                    if (game.isTopUp) badgesHTML += '<span class="badge badge-topup">Top Up</span>';
+                    const ratingHTML = (game.rating && game.reviews) ? `<div class="game-rating">${getStars(game.rating)} <span>(${game.reviews.toLocaleString('id-ID')})</span></div>` : '';
+                    const genreDisplay = game.isTopUp ? game.genre : game.genre;
+                    const platformDisplay = game.isTopUp ? 'TOP UP' : game.platform;
+                    const coverUrl = getCoverUrl(game);
+                    return `
+                    <div class="game-card">
+                        <div class="game-cover">
+                            <img src="${coverUrl}" alt="${game.title}" loading="lazy" onerror="this.src='https://placehold.co/400x200/1a1a25/ffffff?text=GAME&font=raleway'">
+                            ${badgesHTML ? `<div class="game-badges">${badgesHTML}</div>` : ''}
+                        </div>
+                        <div class="game-info">
+                            <span class="game-platform">${platformDisplay}</span>
+                            <h3 class="game-title">${escapeHtml(game.title)}</h3>
+                            <p class="game-genre">${genreDisplay}</p>
+                            ${ratingHTML}
+                            <div class="game-price-row">
+                                <div class="game-price">
+                                    ${game.originalPrice ? `<span class="price-original">${formatPrice(game.originalPrice)}</span>` : ''}
+                                    <span class="price-final">${formatPrice(game.price)}</span>
+                                </div>
+                                <button class="btn-add-cart ${inCart ? 'in-cart' : ''}" onclick="window._addToCart(${game.id})" ${inCart ? 'disabled' : ''}>
+                                    ${inCart ? '✓ di Keranjang' : '<i class="fas fa-cart-plus"></i> Beli'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            function escapeHtml(str) {
+                return str.replace(/[&<>]/g, function(m) {
+                    if (m === '&') return '&amp;';
+                    if (m === '<') return '&lt;';
+                    if (m === '>') return '&gt;';
+                    return m;
+                });
+            }
+
+            function renderCart() {
+                if (cart.length === 0) {
+                    cartItems.innerHTML = `<div class="cart-empty"><i class="fas fa-shopping-basket"></i><p>Keranjang kosong</p></div>`;
+                    btnCheckout.disabled = true;
+                    cartTotal.textContent = 'Rp 0';
+                    cartBadge.style.display = 'none';
+                } else {
+                    cartItems.innerHTML = cart.map(item => {
+                        const game = games.find(g => g.id === item.id);
+                        if (!game) return '';
+                        const coverUrl = getCoverUrl(game);
+                        return `
+                        <div class="cart-item">
+                            <div class="cart-item-cover"><img src="${coverUrl}" alt="${game.title}" onerror="this.src='https://placehold.co/55x55/1a1a25/ffffff?text=G'"></div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-title">${escapeHtml(game.title)}</div>
+                                <div class="cart-item-price">${formatPrice(game.price)}</div>
+                            </div>
+                            <div class="cart-item-qty">
+                                <button class="qty-btn" onclick="window._updateQty(${game.id}, -1)">−</button>
+                                <span class="qty-value">${item.quantity}</span>
+                                <button class="qty-btn" onclick="window._updateQty(${game.id}, 1)">+</button>
+                            </div>
+                            <button class="btn-remove" onclick="window._removeFromCart(${game.id})"><i class="fas fa-trash-alt"></i></button>
+                        </div>`;
+                    }).join('');
+                    const total = cart.reduce((sum, item) => {
+                        const game = games.find(g => g.id === item.id);
+                        return sum + (game ? game.price * item.quantity : 0);
+                    }, 0);
+                    cartTotal.textContent = formatPrice(total);
+                    btnCheckout.disabled = false;
+                    const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+                    cartBadge.textContent = totalItems;
+                    cartBadge.style.display = 'flex';
+                    cartBadge.style.animation = 'none';
+                    void cartBadge.offsetWidth;
+                    cartBadge.style.animation = 'popIn 0.3s ease';
+                }
+            }
+
+            function updateCartUI() { renderCart(); renderGames(); }
+            function showToast(msg, type='success') {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.innerHTML = `<i class="fas fa-${type==='success'?'check-circle':'info-circle'}"></i> ${msg}`;
+                toastContainer.appendChild(toast);
+                setTimeout(() => { if (toast.parentNode) toast.remove(); }, 2600);
+            }
+
+            function activateFilter(platform) {
+                currentFilter = platform;
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                const activeTab = document.querySelector(`.filter-tab[data-platform="${platform}"]`);
+                if (activeTab) activeTab.classList.add('active');
+                renderGames();
+                document.getElementById('games').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            window._addToCart = function(id) {
+                const game = games.find(g => g.id === id);
+                if (!game) return;
+                const existing = cart.find(i => i.id === id);
+                if (existing) existing.quantity += 1;
+                else cart.push({ id, quantity: 1 });
+                updateCartUI();
+                showToast(`"${game.title}" ditambahkan ke keranjang!`);
+            };
+            window._removeFromCart = function(id) {
+                const game = games.find(g => g.id === id);
+                cart = cart.filter(i => i.id !== id);
+                updateCartUI();
+                if (game) showToast(`"${game.title}" dihapus.`);
+            };
+            window._updateQty = function(id, delta) {
+                const item = cart.find(i => i.id === id);
+                if (!item) return;
+                item.quantity += delta;
+                if (item.quantity <= 0) cart = cart.filter(i => i.id !== id);
+                updateCartUI();
+            };
+
+            function openCart() { cartOverlay.classList.add('open'); cartPanel.classList.add('open'); document.body.style.overflow = 'hidden'; }
+            function closeCart() { cartOverlay.classList.remove('open'); cartPanel.classList.remove('open'); document.body.style.overflow = ''; }
+
+            cartBtn.addEventListener('click', openCart);
+            btnCloseCart.addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', closeCart);
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && cartPanel.classList.contains('open')) closeCart(); });
+            btnCheckout.addEventListener('click', () => {
+                if (cart.length === 0) return;
+                const total = cart.reduce((s, i) => { const g = games.find(g => g.id === i.id); return s + (g ? g.price * i.quantity : 0); }, 0);
+                alert(`🎉 Pesanan Berhasil!\nTotal: ${formatPrice(total)}\n\nTerima kasih telah berbelanja di GAME PHENCHA!`);
+                cart = [];
+                updateCartUI();
+                closeCart();
+                showToast('Pesanan berhasil dibuat!');
+            });
+
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', () => activateFilter(tab.dataset.platform));
+            });
+            topupNavBtn.addEventListener('click', (e) => { e.preventDefault(); activateFilter('TopUp'); });
+            heroTopupBtn.addEventListener('click', () => activateFilter('TopUp'));
+            sortSelect.addEventListener('change', () => { currentSort = sortSelect.value; renderGames(); });
+
+            let searchTimeout;
+            searchInput.addEventListener('input', () => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => { searchQuery = searchInput.value; renderGames(); }, 300);
+            });
+
+            mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('mobile-open'));
+            navLinks.querySelectorAll('a, button').forEach(el => el.addEventListener('click', () => navLinks.classList.remove('mobile-open')));
+            document.addEventListener('click', (e) => {
+                if (!navLinks.contains(e.target) && e.target !== mobileMenuBtn && !mobileMenuBtn.contains(e.target)) navLinks.classList.remove('mobile-open');
+            });
+            window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
+            renderGames();
+            renderCart();
+        })();
+    </script>
+</body>
+</html>
